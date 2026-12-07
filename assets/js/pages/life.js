@@ -1,6 +1,6 @@
-import { renderGalleryGroup } from "../components/gallery.js?v=gallery-captions-2";
+import { renderGalleryGroup } from "../components/gallery.js?v=gallery-lightbox-1";
 import { getPreferredLocale, mountPage } from "../components/layout.js?v=lang-ui-6";
-import { galleryGroups, galleryGroupsDe, galleryGroupsZh, galleryQuote, galleryQuoteDe, galleryQuoteZh } from "../data/gallery.js?v=gallery-captions-2";
+import { galleryGroups, galleryGroupsDe, galleryGroupsZh, galleryQuote, galleryQuoteDe, galleryQuoteZh } from "../data/gallery.js?v=gallery-lightbox-1";
 
 const locale = getPreferredLocale();
 
@@ -42,7 +42,7 @@ const memoryPhotoCopy = locale === "zh"
     : { open: "Open memory photo", close: "Close memory photo", memory: "Memory" };
 const memoryPhotos = [
   { src: "/assets/memories/suiheisen-dinner.JPG", position: "center 54%" },
-  { src: "/assets/memories/harvest-liuyizhe.jpg", position: "center 66%" },
+  { src: "/assets/memories/seeds-gym.png", position: "center 28%" },
   { src: "/assets/memories/seeds-new-year.JPG", position: "center 52%" },
   null,
 ];
@@ -196,7 +196,21 @@ document.querySelectorAll(".cartoon-memory-photo").forEach((thumbnail) => {
     const previewImage = memoryPhotoPreview.querySelector("img");
     previewImage.src = thumbnail.dataset.memoryPhoto;
     previewImage.alt = thumbnail.querySelector("img")?.alt || memoryPhotoCopy.memory;
+    memoryPhotoPreview.classList.remove("is-gallery");
     memoryPhotoPreview.classList.add("is-open");
+    memoryPhotoPreview.setAttribute("aria-hidden", "false");
+  });
+});
+
+document.querySelectorAll(".life-gallery .item a").forEach((photoLink) => {
+  photoLink.addEventListener("click", (event) => {
+    event.preventDefault();
+    if (!memoryPhotoPreview) return;
+    const galleryImage = photoLink.querySelector("img");
+    const previewImage = memoryPhotoPreview.querySelector("img");
+    previewImage.src = photoLink.href;
+    previewImage.alt = galleryImage?.alt || "";
+    memoryPhotoPreview.classList.add("is-gallery", "is-open");
     memoryPhotoPreview.setAttribute("aria-hidden", "false");
   });
 });
@@ -207,7 +221,10 @@ const closeMemoryPhoto = () => {
   memoryPhotoPreview.setAttribute("aria-hidden", "true");
 };
 
-memoryPhotoPreview?.addEventListener("click", closeMemoryPhoto);
+memoryPhotoPreview?.addEventListener("click", (event) => {
+  if (memoryPhotoPreview.classList.contains("is-gallery") && event.target.closest(".memory-photo-preview__frame")) return;
+  closeMemoryPhoto();
+});
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") closeMemoryPhoto();
 });
