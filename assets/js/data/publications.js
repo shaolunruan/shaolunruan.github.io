@@ -1,12 +1,13 @@
 export const publications = [
   {
     id: "mdt-room",
+    badge: "CHI 2027",
     image: "/assets/images/mdt-room.png",
     title:
-      "Within the MDT Room: Situated in Multidisciplinary Team-Grounded Agent Debate for Clinical Diagnosis",
+      "MDTRoom: Inspecting and Guiding Multi-Agent Debate for Rare Disease Diagnosis",
     authors:
       "Peng Kuai, Yukun Yang, <strong>Shaolun Ruan</strong>, Junchi Xu, Yanjie Zhang, Lin Zhang, Min Zhu, and Rui Sheng",
-    venue: "arXiv preprint arXiv:2603.28393 (2026).",
+    venue: "ACM Conference on Human Factors in Computing Systems (CHI 2027).",
     links: [
       { label: "[arxiv]", href: "https://arxiv.org/pdf/2603.28393" },
     ],
